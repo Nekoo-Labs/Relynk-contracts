@@ -1,0 +1,466 @@
+# ProfileRegistry GraphQL Queries - Complete Goldsky Schema
+# Endpoint: https://api.goldsky.com/api/public/project_cm65wvklocpxs01yrgj0l4mag/subgraphs/relynk-profile/1.0.0/gn
+# Based on ProfileRegistry.sol events and data structures
+
+# ========================================
+# PROFILE CREATION EVENT QUERIES
+# ========================================
+
+# Get all profile creation events (this is your "profiles" equivalent)
+query GetAllProfileCreations($first: Int!, $skip: Int!) {
+  profileCreateds(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    ipfsHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get profile creation by specific username
+query GetProfileCreationByUsername($username: String!) {
+  profileCreateds(where: { username: $username }) {
+    id
+    owner
+    username
+    ipfsHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get profile creations by owner address
+query GetProfileCreationsByOwner($owner: String!) {
+  profileCreateds(where: { owner: $owner }) {
+    id
+    owner
+    username
+    ipfsHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# PROFILE UPDATE EVENT QUERIES
+# ========================================
+
+# Get all profile updates
+query GetAllProfileUpdates($first: Int!, $skip: Int!) {
+  profileUpdateds(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    newIpfsHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get profile updates for specific username
+query GetProfileUpdatesByUsername($username: String!) {
+  profileUpdateds(where: { username: $username }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    newIpfsHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get profile updates by owner
+query GetProfileUpdatesByOwner($owner: String!) {
+  profileUpdateds(where: { owner: $owner }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    newIpfsHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# EARNINGS WITHDRAWAL EVENT QUERIES
+# ========================================
+
+# Get all earnings withdrawals
+query GetAllEarningsWithdrawals($first: Int!, $skip: Int!) {
+  earningsWithdrawns(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    creator
+    totalAmount
+    creatorAmount
+    platformFeeAmount
+    token
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get earnings withdrawals by creator
+query GetEarningsWithdrawalsByCreator($creator: String!) {
+  earningsWithdrawns(where: { creator: $creator }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    creator
+    totalAmount
+    creatorAmount
+    platformFeeAmount
+    token
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get earnings withdrawals by token
+query GetEarningsWithdrawalsByToken($token: String!) {
+  earningsWithdrawns(where: { token: $token }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    creator
+    totalAmount
+    creatorAmount
+    platformFeeAmount
+    token
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# PROFILE FEE CONFIG EVENT QUERIES
+# ========================================
+
+# Get all fee config updates
+query GetAllFeeConfigUpdates($first: Int!, $skip: Int!) {
+  profileFeeConfigUpdateds(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    useCustomFees
+    platformFeePercent
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get fee config updates by username
+query GetFeeConfigUpdatesByUsername($username: String!) {
+  profileFeeConfigUpdateds(where: { username: $username }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    useCustomFees
+    platformFeePercent
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# PLATFORM FEE UPDATE QUERIES
+# ========================================
+
+# Get platform fee updates (admin events)
+query GetPlatformFeeUpdates($first: Int!) {
+  platformFeeUpdateds(first: $first, orderBy: timestamp_, orderDirection: desc) {
+    id
+    oldFee
+    newFee
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# OWNERSHIP TRANSFER QUERIES
+# ========================================
+
+# Get ownership transfers
+query GetOwnershipTransfers($first: Int!) {
+  ownershipTransferreds(first: $first, orderBy: timestamp_, orderDirection: desc) {
+    id
+    previousOwner
+    newOwner
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# COMBINED QUERIES FOR USER DASHBOARD
+# ========================================
+
+# Get complete user profile data (creation + updates + earnings + fee configs)
+query GetUserProfileData($owner: String!, $username: String!) {
+  # Profile creation
+  profileCreation: profileCreateds(where: { owner: $owner }) {
+    id
+    owner
+    username
+    ipfsHash
+    timestampParam
+    block_number
+    timestamp_
+  }
+  
+  # Profile updates
+  profileUpdates: profileUpdateds(
+    where: { owner: $owner }, 
+    orderBy: timestamp_, 
+    orderDirection: desc,
+    first: 10
+  ) {
+    id
+    newIpfsHash
+    timestampParam
+    timestamp_
+    transactionHash_
+  }
+  
+  # Earnings withdrawals
+  earnings: earningsWithdrawns(
+    where: { creator: $owner },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: 20
+  ) {
+    id
+    totalAmount
+    creatorAmount
+    platformFeeAmount
+    token
+    timestamp_
+  }
+  
+  # Fee config updates
+  feeConfigs: profileFeeConfigUpdateds(
+    where: { username: $username },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: 5
+  ) {
+    id
+    useCustomFees
+    platformFeePercent
+    timestamp_
+  }
+}
+
+# ========================================
+# ANALYTICS QUERIES
+# ========================================
+
+# Get platform statistics
+query GetPlatformStats {
+  # Total profiles created
+  totalProfiles: profileCreateds(first: 1000) {
+    id
+  }
+  
+  # Recent activity (profiles created in last period)
+  recentProfiles: profileCreateds(
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: 10
+  ) {
+    id
+    username
+    timestamp_
+  }
+  
+  # Total earnings across platform
+  totalEarnings: earningsWithdrawns(first: 1000) {
+    totalAmount
+    platformFeeAmount
+  }
+}
+
+# Get top creators by total withdrawn amounts
+query GetTopCreatorsByEarnings($first: Int!) {
+  earningsWithdrawns(orderBy: totalAmount, orderDirection: desc, first: $first) {
+    creator
+    totalAmount
+    creatorAmount
+    token
+    timestamp_
+  }
+}
+
+# Search profiles by username (contains)
+query SearchProfilesByUsername($searchTerm: String!, $first: Int!) {
+  profileCreateds(
+    where: { username_contains: $searchTerm },
+    first: $first,
+    orderBy: timestamp_,
+    orderDirection: desc
+  ) {
+    id
+    username
+    owner
+    ipfsHash
+    timestampParam
+  }
+}
+
+# ========================================
+# TIME-BASED ANALYTICS
+# ========================================
+
+# Get profiles created in a time range
+query GetProfilesInTimeRange($startTime: BigInt!, $endTime: BigInt!) {
+  profileCreateds(
+    where: { 
+      timestamp__gte: $startTime,
+      timestamp__lte: $endTime
+    },
+    orderBy: timestamp_,
+    orderDirection: asc
+  ) {
+    id
+    username
+    owner
+    timestamp_
+    block_number
+  }
+}
+
+# Get earnings in a time range
+query GetEarningsInTimeRange($startTime: BigInt!, $endTime: BigInt!) {
+  earningsWithdrawns(
+    where: {
+      timestamp__gte: $startTime,
+      timestamp__lte: $endTime
+    },
+    orderBy: timestamp_,
+    orderDirection: asc
+  ) {
+    id
+    creator
+    totalAmount
+    creatorAmount
+    platformFeeAmount
+    token
+    timestamp_
+  }
+}
+
+# ========================================
+# SUBSCRIPTION QUERIES (Real-time)
+# ========================================
+
+# Subscribe to new profile creations
+subscription OnNewProfiles {
+  profileCreateds(orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    ipfsHash
+    timestamp_
+  }
+}
+
+# Subscribe to earnings withdrawals
+subscription OnEarningsWithdrawals {
+  earningsWithdrawns(orderBy: timestamp_, orderDirection: desc) {
+    id
+    creator
+    totalAmount
+    creatorAmount
+    platformFeeAmount
+    token
+    timestamp_
+  }
+}
+
+# Subscribe to profile updates
+subscription OnProfileUpdates {
+  profileUpdateds(orderBy: timestamp_, orderDirection: desc) {
+    id
+    owner
+    username
+    newIpfsHash
+    timestamp_
+  }
+}
+
+# ========================================
+# SIMPLE TEST QUERIES
+# ========================================
+
+# Simple test - get latest 5 profile creations
+query TestLatestProfiles {
+  profileCreateds(first: 5, orderBy: timestamp_, orderDirection: desc) {
+    id
+    username
+    owner
+    timestamp_
+  }
+}
+
+# Simple test - get latest 5 earnings withdrawals
+query TestLatestEarnings {
+  earningsWithdrawns(first: 5, orderBy: timestamp_, orderDirection: desc) {
+    id
+    creator
+    totalAmount
+    timestamp_
+  }
+}
+
+# ========================================
+# EXAMPLE VARIABLES
+# ========================================
+
+# For pagination queries:
+# {
+#   "first": 10,
+#   "skip": 0
+# }
+
+# For user-specific queries:
+# {
+#   "owner": "0x1234567890123456789012345678901234567890",
+#   "username": "johndoe",
+#   "creator": "0x1234567890123456789012345678901234567890",
+#   "token": "0xA0b86a33E6441B8Ff8c9d1e28A50B5E9D9B3b2E2"
+# }
+
+# For time-based queries (Unix timestamps):
+# {
+#   "startTime": "1640995200",
+#   "endTime": "1641081600"
+# }

@@ -1,0 +1,900 @@
+# RelynkProcessor GraphQL Queries - Complete Goldsky Schema
+# Endpoint: https://api.goldsky.com/api/public/project_cm65wvklocpxs01yrgj0l4mag/subgraphs/relynk-processor/1.0.0/gn
+# Based on RelynkProcessor.sol events and data structures
+
+# ========================================
+# PAYMENT PROCESSED EVENT QUERIES
+# ========================================
+
+# Get all payment processed events
+query GetAllPaymentProcessed($first: Int!, $skip: Int!) {
+  paymentProcesseds(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    payer
+    creator
+    linkType
+    amount
+    token
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get payments by specific link ID
+query GetPaymentsByLinkId($linkId: String!) {
+  paymentProcesseds(where: { linkId: $linkId }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    payer
+    creator
+    linkType
+    amount
+    token
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get payments by payer address
+query GetPaymentsByPayer($payer: String!) {
+  paymentProcesseds(where: { payer: $payer }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    payer
+    creator
+    linkType
+    amount
+    token
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get payments by creator
+query GetPaymentsByCreator($creator: String!) {
+  paymentProcesseds(where: { creator: $creator }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    payer
+    creator
+    linkType
+    amount
+    token
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get payments by link type
+query GetPaymentsByLinkType($linkType: Int!) {
+  paymentProcesseds(where: { linkType: $linkType }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    payer
+    creator
+    linkType
+    amount
+    token
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get payments by token
+query GetPaymentsByToken($token: String!) {
+  paymentProcesseds(where: { token: $token }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    payer
+    creator
+    linkType
+    amount
+    token
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# DONATION PROCESSED EVENT QUERIES
+# ========================================
+
+# Get all donation processed events
+query GetAllDonationProcessed($first: Int!, $skip: Int!) {
+  donationProcesseds(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    donor
+    creator
+    amount
+    platformFee
+    token
+    message
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get donations by link ID
+query GetDonationsByLinkId($linkId: String!) {
+  donationProcesseds(where: { linkId: $linkId }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    donor
+    creator
+    amount
+    platformFee
+    token
+    message
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get donations by donor
+query GetDonationsByDonor($donor: String!) {
+  donationProcesseds(where: { donor: $donor }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    donor
+    creator
+    amount
+    platformFee
+    token
+    message
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get donations by creator
+query GetDonationsByCreator($creator: String!) {
+  donationProcesseds(where: { creator: $creator }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    donor
+    creator
+    amount
+    platformFee
+    token
+    message
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get donations by token
+query GetDonationsByToken($token: String!) {
+  donationProcesseds(where: { token: $token }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    donor
+    creator
+    amount
+    platformFee
+    token
+    message
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# CONTENT PURCHASED EVENT QUERIES
+# ========================================
+
+# Get all content purchased events
+query GetAllContentPurchased($first: Int!, $skip: Int!) {
+  contentPurchaseds(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    contentHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get content purchases by link ID
+query GetContentPurchasesByLinkId($linkId: String!) {
+  contentPurchaseds(where: { linkId: $linkId }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    contentHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get content purchases by buyer
+query GetContentPurchasesByBuyer($buyer: String!) {
+  contentPurchaseds(where: { buyer: $buyer }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    contentHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get content purchases by creator
+query GetContentPurchasesByCreator($creator: String!) {
+  contentPurchaseds(where: { creator: $creator }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    contentHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get content purchases by token
+query GetContentPurchasesByToken($token: String!) {
+  contentPurchaseds(where: { token: $token }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    contentHash
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# PRODUCT PURCHASED EVENT QUERIES
+# ========================================
+
+# Get all product purchased events
+query GetAllProductPurchased($first: Int!, $skip: Int!) {
+  productPurchaseds(first: $first, skip: $skip, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    productData
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get product purchases by link ID
+query GetProductPurchasesByLinkId($linkId: String!) {
+  productPurchaseds(where: { linkId: $linkId }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    productData
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get product purchases by buyer
+query GetProductPurchasesByBuyer($buyer: String!) {
+  productPurchaseds(where: { buyer: $buyer }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    productData
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get product purchases by creator
+query GetProductPurchasesByCreator($creator: String!) {
+  productPurchaseds(where: { creator: $creator }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    productData
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# Get product purchases by token
+query GetProductPurchasesByToken($token: String!) {
+  productPurchaseds(where: { token: $token }, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    productData
+    timestampParam
+    block_number
+    timestamp_
+    transactionHash_
+    contractId_
+  }
+}
+
+# ========================================
+# COMPREHENSIVE CREATOR DASHBOARD QUERY
+# ========================================
+
+# Get complete creator activity data (all event types)
+query GetCompleteCreatorActivity($creator: String!, $first: Int!) {
+  # General payments received
+  payments: paymentProcesseds(
+    where: { creator: $creator },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    payer
+    linkType
+    amount
+    token
+    timestamp_
+    transactionHash_
+  }
+  
+  # Donations received
+  donations: donationProcesseds(
+    where: { creator: $creator },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    donor
+    amount
+    platformFee
+    token
+    message
+    timestamp_
+    transactionHash_
+  }
+  
+  # Content sales
+  contentSales: contentPurchaseds(
+    where: { creator: $creator },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    buyer
+    amount
+    token
+    contentHash
+    timestamp_
+    transactionHash_
+  }
+  
+  # Product sales
+  productSales: productPurchaseds(
+    where: { creator: $creator },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    buyer
+    amount
+    token
+    productData
+    timestamp_
+    transactionHash_
+  }
+}
+
+# ========================================
+# COMPREHENSIVE BUYER/PAYER DASHBOARD QUERY
+# ========================================
+
+# Get complete buyer/payer activity data
+query GetCompleteBuyerActivity($user: String!, $first: Int!) {
+  # Payments made
+  paymentsMade: paymentProcesseds(
+    where: { payer: $user },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    linkType
+    amount
+    token
+    timestamp_
+    transactionHash_
+  }
+  
+  # Donations made
+  donationsMade: donationProcesseds(
+    where: { donor: $user },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    amount
+    platformFee
+    token
+    message
+    timestamp_
+    transactionHash_
+  }
+  
+  # Content purchases
+  contentPurchases: contentPurchaseds(
+    where: { buyer: $user },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    amount
+    token
+    contentHash
+    timestamp_
+    transactionHash_
+  }
+  
+  # Product purchases
+  productPurchases: productPurchaseds(
+    where: { buyer: $user },
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    amount
+    token
+    productData
+    timestamp_
+    transactionHash_
+  }
+}
+
+# ========================================
+# ANALYTICS QUERIES
+# ========================================
+
+# Get platform transaction statistics
+query GetPlatformTransactionStats($first: Int!) {
+  # Recent payments
+  recentPayments: paymentProcesseds(
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    linkType
+    amount
+    token
+    timestamp_
+  }
+  
+  # Recent donations
+  recentDonations: donationProcesseds(
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    amount
+    platformFee
+    token
+    timestamp_
+  }
+  
+  # Recent content sales
+  recentContentSales: contentPurchaseds(
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    amount
+    token
+    timestamp_
+  }
+  
+  # Recent product sales
+  recentProductSales: productPurchaseds(
+    orderBy: timestamp_,
+    orderDirection: desc,
+    first: $first
+  ) {
+    id
+    amount
+    token
+    timestamp_
+  }
+}
+
+# Get top creators by total transaction volume
+query GetTopCreatorsByVolume($first: Int!) {
+  # Top creators by payment volume
+  topPaymentCreators: paymentProcesseds(
+    orderBy: amount,
+    orderDirection: desc,
+    first: $first
+  ) {
+    creator
+    amount
+    token
+    timestamp_
+  }
+  
+  # Top creators by donation volume
+  topDonationCreators: donationProcesseds(
+    orderBy: amount,
+    orderDirection: desc,
+    first: $first
+  ) {
+    creator
+    amount
+    token
+    timestamp_
+  }
+}
+
+# Get link performance analytics
+query GetLinkPerformance($linkId: String!) {
+  # All payments for this link
+  linkPayments: paymentProcesseds(where: { linkId: $linkId }) {
+    id
+    payer
+    amount
+    token
+    timestamp_
+  }
+  
+  # All donations for this link
+  linkDonations: donationProcesseds(where: { linkId: $linkId }) {
+    id
+    donor
+    amount
+    message
+    timestamp_
+  }
+  
+  # All content purchases for this link
+  linkContentPurchases: contentPurchaseds(where: { linkId: $linkId }) {
+    id
+    buyer
+    amount
+    timestamp_
+  }
+  
+  # All product purchases for this link
+  linkProductPurchases: productPurchaseds(where: { linkId: $linkId }) {
+    id
+    buyer
+    amount
+    timestamp_
+  }
+}
+
+# ========================================
+# TIME-BASED ANALYTICS QUERIES
+# ========================================
+
+# Get transactions in a time range
+query GetTransactionsInTimeRange($startTime: BigInt!, $endTime: BigInt!, $first: Int!) {
+  paymentsInRange: paymentProcesseds(
+    where: {
+      timestamp__gte: $startTime,
+      timestamp__lte: $endTime
+    },
+    orderBy: timestamp_,
+    orderDirection: asc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    payer
+    amount
+    token
+    timestamp_
+  }
+  
+  donationsInRange: donationProcesseds(
+    where: {
+      timestamp__gte: $startTime,
+      timestamp__lte: $endTime
+    },
+    orderBy: timestamp_,
+    orderDirection: asc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    donor
+    amount
+    token
+    timestamp_
+  }
+  
+  contentSalesInRange: contentPurchaseds(
+    where: {
+      timestamp__gte: $startTime,
+      timestamp__lte: $endTime
+    },
+    orderBy: timestamp_,
+    orderDirection: asc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    buyer
+    amount
+    token
+    timestamp_
+  }
+  
+  productSalesInRange: productPurchaseds(
+    where: {
+      timestamp__gte: $startTime,
+      timestamp__lte: $endTime
+    },
+    orderBy: timestamp_,
+    orderDirection: asc,
+    first: $first
+  ) {
+    id
+    linkId
+    creator
+    buyer
+    amount
+    token
+    timestamp_
+  }
+}
+
+# ========================================
+# REAL-TIME SUBSCRIPTION QUERIES
+# ========================================
+
+# Subscribe to new payments
+subscription OnNewPayments {
+  paymentProcesseds(orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    payer
+    creator
+    linkType
+    amount
+    token
+    timestamp_
+  }
+}
+
+# Subscribe to new donations
+subscription OnNewDonations {
+  donationProcesseds(orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    donor
+    creator
+    amount
+    message
+    token
+    timestamp_
+  }
+}
+
+# Subscribe to new content purchases
+subscription OnNewContentPurchases {
+  contentPurchaseds(orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    timestamp_
+  }
+}
+
+# Subscribe to new product purchases
+subscription OnNewProductPurchases {
+  productPurchaseds(orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    buyer
+    creator
+    amount
+    token
+    timestamp_
+  }
+}
+
+# ========================================
+# SIMPLE TEST QUERIES
+# ========================================
+
+# Simple test - get latest 5 payments
+query TestLatestPayments {
+  paymentProcesseds(first: 5, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    creator
+    amount
+    timestamp_
+  }
+}
+
+# Simple test - get latest 5 donations
+query TestLatestDonations {
+  donationProcesseds(first: 5, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    creator
+    amount
+    timestamp_
+  }
+}
+
+# Simple test - get latest 5 content purchases
+query TestLatestContentPurchases {
+  contentPurchaseds(first: 5, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    creator
+    amount
+    timestamp_
+  }
+}
+
+# Simple test - get latest 5 product purchases
+query TestLatestProductPurchases {
+  productPurchaseds(first: 5, orderBy: timestamp_, orderDirection: desc) {
+    id
+    linkId
+    creator
+    amount
+    timestamp_
+  }
+}
+
+# ========================================
+# EXAMPLE VARIABLES
+# ========================================
+
+# For pagination queries:
+# {
+#   "first": 10,
+#   "skip": 0
+# }
+
+# For user-specific queries:
+# {
+#   "creator": "0x1234567890123456789012345678901234567890",
+#   "payer": "0x1234567890123456789012345678901234567890",
+#   "donor": "0x1234567890123456789012345678901234567890",
+#   "buyer": "0x1234567890123456789012345678901234567890",
+#   "user": "0x1234567890123456789012345678901234567890"
+# }
+
+# For link-specific queries:
+# {
+#   "linkId": "pembayaran-sepatu-123"
+# }
+
+# For token-specific queries:
+# {
+#   "token": "0xA0b86a33E6441B8Ff8c9d1e28A50B5E9D9B3b2E2"
+# }
+
+# For link type queries (enum values):
+# {
+#   "linkType": 0  // PAYMENT = 0, DONATION = 1, PRODUCT = 2, CONTENT = 3
+# }
+
+# For time-based queries (Unix timestamps):
+# {
+#   "startTime": "1640995200",
+#   "endTime": "1641081600"
+# }
